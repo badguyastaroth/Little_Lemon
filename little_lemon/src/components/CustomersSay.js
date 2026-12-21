@@ -15,8 +15,8 @@ function Stars({ rating }) {
 
 function CustomersSay() {
   return (
-    <section className="customers">
-      <h2>Testimonials</h2>
+    <section className="customers" aria-labelledby="testimonials-title">
+      <h2 id="testimonials-title">Testimonials</h2>
       <div className="reviews">
         {reviews.map((r) => (
           <article className="review" key={r.id}>
@@ -25,7 +25,9 @@ function CustomersSay() {
               <img src={r.img} alt={r.name} />
               <h5>{r.name}</h5>
             </div>
-            <p>“{r.text}”</p>
+            <blockquote>
+              <p>“{r.text}”</p>
+            </blockquote>
           </article>
         ))}
       </div>
